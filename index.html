@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sygna | Campaña Exclusiva Diciembre 2025 - Implantación Asistida</title>
+    <meta name="description" content="Activa a tus clientes en Sygna sin esfuerzo. Gana 10€ extra por cliente y premios tecnológicos. Oferta válida hasta el 31/12/2025.">
+    
+    <!-- Tailwind CSS (Framework de diseño) -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Fuentes (Google Fonts) -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Iconos (FontAwesome) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        /* =========================================
+           CONFIGURACIÓN DE COLORES INSTITUCIONALES
+           ========================================= 
+           Instrucciones: Copia los códigos HEX de tu imagen "Colores para mi landing.png"
+           y pégalos aquí abajo. La web cambiará automáticamente.
+        */
+        :root {
+            /* Color Principal (Fondos oscuros, Navbar, Textos fuertes) */
+            /* Sugerencia: El color más oscuro de tu logo */
+            --color-primary: #0B2545; 
+
+            /* Color Secundario (Botones, Iconos, Elementos destacados) */
+            /* Sugerencia: El color brillante de tu logo */
+            --color-secondary: #00A8E8; 
+
+            /* Color de Acento/Acción (Botón de "Quiero mi premio", Ofertas) */
+            /* Sugerencia: Un color que contraste (Naranja, Rojo, Dorado) */
+            --color-accent: #EF7F1A; 
+
+            /* Color de Fondo Suave (Secciones alternas) */
+            --color-bg-light: #F0F4F8;
+        }
+
+        /* Aplicación de Variables */
+        body { font-family: 'Inter', sans-serif; }
+        
+        .bg-brand-primary { background-color: var(--color-primary); }
+        .text-brand-primary { color: var(--color-primary); }
+        .border-brand-primary { border-color: var(--color-primary); }
+        
+        .bg-brand-secondary { background-color: var(--color-secondary); }
+        .text-brand-secondary { color: var(--color-secondary); }
+        .hover-text-brand-secondary:hover { color: var(--color-secondary); }
+        
+        .bg-brand-accent { background-color: var(--color-accent); }
+        .hover-bg-brand-accent:hover { opacity: 0.9; transform: translateY(-2px); }
+        .text-brand-accent { color: var(--color-accent); }
+        .border-brand-accent { border-color: var(--color-accent); }
+
+        .bg-brand-light { background-color: var(--color-bg-light); }
+
+        /* Patrón de Fondo Hero */
+        .hero-bg {
+            background-color: var(--color-primary);
+            background-image: radial-gradient(circle at 10% 20%, rgba(255, 255, 255, 0.1) 0%, transparent 20%),
+                              radial-gradient(circle at 90% 80%, rgba(255, 255, 255, 0.05) 0%, transparent 20%);
+        }
+
+        .gradient-text {
+            background: linear-gradient(to right, var(--color-secondary), #ffffff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        
+        /* Utilidades */
+        .accordion-content { transition: max-height 0.3s ease-out, padding 0.3s ease; }
+        .card-hover:hover { transform: translateY(-5px); box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1); }
+    </style>
+</head>
+<body class="bg-gray-50 text-gray-800 antialiased flex flex-col min-h-screen">
+
+    <!-- Barra Superior de Urgencia -->
+    <div class="bg-red-600 text-white text-center py-2 px-4 text-sm font-bold animate-pulse">
+        <i class="fas fa-clock mr-2"></i> ¡Última Llamada! La promoción de 10€ EXTRA + Premios termina el 31 de Diciembre de 2025.
+    </div>
+
+    <!-- Navegación -->
+    <nav class="bg-white shadow-md sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-20 items-center">
+                <div class="flex-shrink-0 flex items-center">
+                    <!-- LOGO: Asegúrate de que tu archivo se llame 'Logo .png' -->
+                    <img class="h-12 w-auto object-contain" src="./img/Logo .png" alt="Sygna Logo" onerror="this.src='https://placehold.co/150x50?text=LOGO+SYGNA';">
+                </div>
+                <div class="hidden md:flex space-x-8 items-center">
+                    <a href="#beneficios" class="text-gray-600 hover-text-brand-secondary font-medium transition">Beneficios</a>
+                    <a href="#premios" class="text-gray-600 hover-text-brand-secondary font-medium transition">Premios</a>
+                    <a href="#contacto" class="text-gray-600 hover-text-brand-secondary font-medium transition">Contacto</a>
+                    <a href="tel:+34694307778" class="bg-brand-secondary text-white px-5 py-2 rounded-full font-bold hover:opacity-90 transition shadow-lg">
+                        <i class="fas fa-phone-alt mr-2"></i> Llamar Ahora
+                    </a>
+                </div>
+                <!-- Mobile menu button -->
+                <div class="md:hidden flex items-center">
+                    <button id="mobile-menu-btn" class="text-gray-600 hover:text-gray-900 focus:outline-none">
+                        <i class="fas fa-bars text-2xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white border-t p-4 shadow-xl">
+            <a href="#beneficios" class="block py-3 text-gray-700 font-medium border-b border-gray-100">Beneficios</a>
+            <a href="#premios" class="block py-3 text-gray-700 font-medium border-b border-gray-100">Premios</a>
+            <a href="tel:+34694307778" class="block py-3 text-brand-secondary font-bold">Llamar a Alejandro</a>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header class="hero-bg text-white pt-16 pb-24 relative overflow-hidden">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+                <!-- Columna Texto -->
+                <div class="text-center lg:text-left">
+                    <span class="inline-block py-1 px-3 rounded-full bg-white/10 border border-white/20 text-white text-sm font-bold mb-6 backdrop-blur-sm">
+                        🚀 Solo para Asesorías | Exclusivo Diciembre 2025
+                    </span>
+                    <h1 class="text-4xl md:text-5xl lg:text-6xl font-extrabold leading-tight mb-6">
+                        Multiplica por <span class="text-brand-accent">10X</span> tu arranque con <span class="gradient-text">Implantación Asistida</span>
+                    </h1>
+                    <p class="text-xl text-blue-50 mb-8 leading-relaxed opacity-90">
+                        Te garantizamos la activación sin esfuerzo. <strong>Olvídate del listado, el email y la importación.</strong> Nosotros lo hacemos por ti para que ganes 10€ extra por cliente hoy mismo.
+                    </p>
+                    <div class="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start">
+                        <a href="#contacto" class="bg-brand-accent hover-bg-brand-accent text-white font-bold py-4 px-8 rounded-lg shadow-lg transition text-lg text-center flex items-center justify-center">
+                            ¡Quiero mi Implantación Gratuita! <i class="fas fa-arrow-right ml-2"></i>
+                        </a>
+                        <a href="#premios" class="bg-transparent border-2 border-white text-white font-bold py-4 px-8 rounded-lg hover:bg-white hover:text-brand-primary transition text-lg text-center">
+                            Ver Premios Tecnológicos
+                        </a>
+                    </div>
+                    <p class="mt-6 text-sm text-blue-100 flex items-center justify-center lg:justify-start gap-4">
+                        <span class="flex items-center"><i class="fas fa-check-circle text-green-400 mr-1"></i> Sin coste de licencia</span>
+                        <span class="flex items-center"><i class="fas fa-check-circle text-green-400 mr-1"></i> Compatible con A3/Sage</span>
+                    </p>
+                </div>
+                
+                <!-- Columna Visual/Formulario Simulado -->
+                <div class="relative hidden lg:block">
+                    <div class="absolute inset-0 bg-brand-secondary blur-[100px] opacity-20 rounded-full"></div>
+                    
+                    <div class="bg-white/10 backdrop-blur-md border border-white/20 rounded-2xl p-8 shadow-2xl relative">
+                        <div class="text-center mb-6">
+                            <h3 class="text-2xl font-bold text-white">Tu Rentabilidad en Diciembre</h3>
+                            <p class="text-blue-100 text-sm">Ejemplo para 50 clientes activados</p>
+                        </div>
+                        <div class="space-y-4">
+                            <div class="flex justify-between items-center bg-black/20 p-4 rounded-lg">
+                                <span>Comisiones Recurrentes</span>
+                                <span class="font-bold text-green-400">INCLUIDO</span>
+                            </div>
+                            <div class="flex justify-between items-center bg-black/20 p-4 rounded-lg border border-brand-accent">
+                                <span>Bono Extra (10€ x 50)</span>
+                                <span class="font-bold text-brand-accent">+500€</span>
+                            </div>
+                            <div class="flex justify-between items-center bg-brand-secondary p-4 rounded-lg shadow-lg transform scale-105">
+                                <span class="font-bold text-white">Premio Tecnológico</span>
+                                <span class="font-bold text-white"><i class="fas fa-gift mr-2"></i> TV 75" o Portátil</span>
+                            </div>
+                        </div>
+                        <!-- Imagen de Premios (Sube tu imagen 'imagenes para mi landing.png') -->
+                        <div class="mt-8 text-center bg-white rounded-lg p-2">
+                             <img src="imagenes para mi landing.png" alt="Premios Sygna" class="rounded w-full object-cover h-40" onerror="this.src='https://placehold.co/400x200?text=Premios+Sygna';">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Sección de Solución: Implantación Asistida -->
+    <section class="py-24 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl md:text-4xl font-bold text-brand-primary mb-4">"No tengo tiempo para implementar ahora"</h2>
+                <p class="text-xl text-gray-600 max-w-3xl mx-auto">Sabemos que el cierre de año es complicado. Por eso, hemos eliminado la fricción. <span class="text-brand-secondary font-bold">Nosotros hacemos el trabajo sucio.</span></p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-10">
+                <!-- Card 1 -->
+                <div class="bg-brand-light p-8 rounded-xl border border-gray-100 transition card-hover">
+                    <div class="w-16 h-16 bg-white rounded-full shadow-sm flex items-center justify-center text-brand-secondary text-2xl mb-6 mx-auto md:mx-0">
+                        <i class="fas fa-file-excel"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3 text-brand-primary">Preparación del Listado</h3>
+                    <p class="text-gray-600">No pelees con Excel. Te ayudamos a preparar y limpiar tu base de datos de clientes para la invitación.</p>
+                </div>
+                <!-- Card 2 -->
+                <div class="bg-brand-light p-8 rounded-xl border border-gray-100 transition card-hover">
+                    <div class="w-16 h-16 bg-white rounded-full shadow-sm flex items-center justify-center text-brand-secondary text-2xl mb-6 mx-auto md:mx-0">
+                        <i class="fas fa-envelope-open-text"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3 text-brand-primary">Email Personalizado</h3>
+                    <p class="text-gray-600">Te damos la plantilla redactada y con tu logo lista para enviar. Comunicación profesional sin esfuerzo.</p>
+                </div>
+                <!-- Card 3 -->
+                <div class="bg-brand-light p-8 rounded-xl border border-gray-100 transition card-hover">
+                    <div class="w-16 h-16 bg-white rounded-full shadow-sm flex items-center justify-center text-brand-secondary text-2xl mb-6 mx-auto md:mx-0">
+                        <i class="fas fa-user-check"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3 text-brand-primary">Importación Guiada</h3>
+                    <p class="text-gray-600">Agendamos una breve sesión donde guiamos la importación. En minutos, tus clientes están dentro.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sección de Incentivos (Premios) -->
+    <section id="premios" class="py-24 bg-brand-primary text-white relative overflow-hidden">
+        <!-- Decoración de fondo -->
+        <div class="absolute top-0 right-0 w-64 h-64 bg-brand-secondary opacity-10 rounded-full blur-3xl transform translate-x-1/2 -translate-y-1/2"></div>
+        <div class="absolute bottom-0 left-0 w-96 h-96 bg-brand-accent opacity-10 rounded-full blur-3xl transform -translate-x-1/2 translate-y-1/2"></div>
+        
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="text-center mb-16">
+                <span class="text-brand-accent font-bold uppercase tracking-wider text-sm bg-white/10 px-3 py-1 rounded-full">Campaña Diciembre 2025</span>
+                <h2 class="text-3xl md:text-5xl font-bold mt-4">Recompensa por tu Éxito</h2>
+                <p class="text-blue-100 mt-4 text-lg">Alcanza <strong>50 clientes activos</strong> antes del 31/12 y elige tu premio.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-5xl mx-auto">
+                <!-- Premio 1 -->
+                <div class="bg-white text-gray-800 rounded-2xl overflow-hidden shadow-2xl transform hover:scale-105 transition duration-300">
+                    <div class="h-64 bg-gray-200 flex items-center justify-center overflow-hidden relative">
+                         <!-- Imagen TV -->
+                         <img src="https://images.unsplash.com/photo-1593784991095-a205069470b6?auto=format&fit=crop&q=80&w=600" alt="TV Samsung" class="w-full h-full object-cover">
+                         <div class="absolute top-4 right-4 bg-brand-accent text-white font-bold px-3 py-1 rounded-full text-xs shadow-lg">TOP VENTAS</div>
+                    </div>
+                    <div class="p-8">
+                        <h3 class="text-2xl font-bold mb-2 text-brand-primary">TV 75" Samsung QLED</h3>
+                        <p class="text-gray-600 mb-6">Vision AI Smart TV 2025. Impresiona en tu sala de juntas o disfruta en casa con la mejor tecnología.</p>
+                        <div class="border-t border-gray-100 pt-4">
+                             <ul class="text-sm text-gray-500 space-y-2">
+                                <li class="flex items-center"><i class="fas fa-check text-green-500 mr-2"></i> Resolución 8K Ready</li>
+                                <li class="flex items-center"><i class="fas fa-check text-green-500 mr-2"></i> Procesador Neural Quantum</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Premio 2 -->
+                <div class="bg-white text-gray-800 rounded-2xl overflow-hidden shadow-2xl transform hover:scale-105 transition duration-300">
+                    <div class="h-64 bg-gray-200 flex items-center justify-center overflow-hidden">
+                        <!-- Imagen Laptop -->
+                        <img src="https://images.unsplash.com/photo-1629131726692-1accd0c53ce0?auto=format&fit=crop&q=80&w=600" alt="Lenovo ThinkPad" class="w-full h-full object-cover">
+                    </div>
+                    <div class="p-8">
+                        <h3 class="text-2xl font-bold mb-2 text-brand-primary">Lenovo ThinkPad E16</h3>
+                        <p class="text-gray-600 mb-6">Gen 3. Potencia, seguridad y movilidad para llevar tu asesoría al siguiente nivel profesional.</p>
+                        <div class="border-t border-gray-100 pt-4">
+                            <ul class="text-sm text-gray-500 space-y-2">
+                                <li class="flex items-center"><i class="fas fa-check text-green-500 mr-2"></i> Intel Core i7 13ª Gen</li>
+                                <li class="flex items-center"><i class="fas fa-check text-green-500 mr-2"></i> Diseño ultraligero</li>
+                           </ul>
+                       </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="text-center mt-16">
+                <div class="inline-block bg-white/5 backdrop-blur-sm rounded-xl p-8 border border-white/10 max-w-2xl">
+                    <h4 class="text-3xl font-bold text-brand-accent mb-2 flex justify-center items-center gap-3">
+                        <i class="fas fa-coins"></i> + 10€ EXTRA
+                    </h4>
+                    <p class="text-white text-lg">Recibes 10€ en efectivo por cada cliente activado, <strong>adicionales</strong> a tus comisiones recurrentes.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Beneficios del Producto -->
+    <section id="beneficios" class="py-24 bg-brand-light">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+                <div>
+                    <h2 class="text-3xl font-bold text-brand-primary mb-6">No solo ganas premios, ganas tranquilidad</h2>
+                    <p class="text-lg text-gray-600 mb-8">Sygna no sustituye a tu A3 o programa contable. Lo complementa para quitarte el "papeleo" manual.</p>
+                    
+                    <div class="space-y-6">
+                        <div class="flex p-4 bg-white rounded-lg shadow-sm">
+                            <div class="flex-shrink-0">
+                                <div class="flex items-center justify-center h-12 w-12 rounded-full bg-brand-primary text-white">
+                                    <i class="fas fa-robot"></i>
+                                </div>
+                            </div>
+                            <div class="ml-4">
+                                <h4 class="text-lg font-bold text-gray-900">Automatización y Ahorro</h4>
+                                <p class="text-gray-500">Adiós a perseguir facturas. Avisos automáticos y recolección de documentos sin que tengas que llamar.</p>
+                            </div>
+                        </div>
+                        <div class="flex p-4 bg-white rounded-lg shadow-sm">
+                            <div class="flex-shrink-0">
+                                <div class="flex items-center justify-center h-12 w-12 rounded-full bg-brand-primary text-white">
+                                    <i class="fas fa-chart-line"></i>
+                                </div>
+                            </div>
+                            <div class="ml-4">
+                                <h4 class="text-lg font-bold text-gray-900">Visión Financiera 360</h4>
+                                <p class="text-gray-500">Facturación en tiempo real y previsión de impuestos para tus clientes. Valor añadido real.</p>
+                            </div>
+                        </div>
+                        <div class="flex p-4 bg-white rounded-lg shadow-sm">
+                            <div class="flex-shrink-0">
+                                <div class="flex items-center justify-center h-12 w-12 rounded-full bg-brand-primary text-white">
+                                    <i class="fas fa-puzzle-piece"></i>
+                                </div>
+                            </div>
+                            <div class="ml-4">
+                                <h4 class="text-lg font-bold text-gray-900">Compatible 100%</h4>
+                                <p class="text-gray-500">Funciona junto a tu ERP actual. No tienes que cambiar tu forma de contabilizar.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="relative">
+                    <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&q=80&w=800" class="rounded-xl shadow-2xl border-4 border-white" alt="Dashboard Sygna">
+                    <div class="absolute -bottom-8 -left-8 bg-brand-secondary text-white p-6 rounded-lg shadow-xl max-w-xs hidden md:block transform -rotate-2 hover:rotate-0 transition">
+                        <p class="font-bold text-2xl mb-1">"Cero Coste"</p>
+                        <p class="opacity-90">Recuerda: Tu asesoría no paga licencias por usar Sygna.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sección de Confianza / Agente (Alejandro) -->
+    <section id="contacto" class="py-24 bg-white">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="bg-white rounded-3xl shadow-2xl overflow-hidden border border-gray-100 flex flex-col md:flex-row">
+                <div class="md:w-2/5 bg-gray-100 relative min-h-[400px]">
+                    <!-- FOTO DE ALEJANDRO: Asegúrate de que tu foto esté en la misma carpeta o pon la URL -->
+                    <img src="./img/AlejandroSinFondo.png"Alejandro Garcia Rojas" class="w-full h-full object-cover object-top absolute inset-0" onerror="this.src='https://placehold.co/400x500?text=Foto+Alejandro';">
+                    <div class="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/70 to-transparent p-6 text-white md:hidden">
+                        <h3 class="text-xl font-bold">Alejandro Garcia Rojas</h3>
+                    </div>
+                </div>
+                <div class="md:w-3/5 p-10 md:p-14 flex flex-col justify-center">
+                    <div class="hidden md:block">
+                        <h3 class="text-3xl font-bold text-brand-primary mb-1">Alejandro Garcia Rojas</h3>
+                        <p class="text-brand-secondary font-bold text-lg mb-6 uppercase tracking-wide">Agente Comercial Sygna</p>
+                    </div>
+                    
+                    <p class="text-gray-600 mb-8 text-lg leading-relaxed">
+                        "Mi objetivo es que modernices tu despacho sin que te cueste salud ni dinero. Estoy aquí para encargarme personalmente de tu implantación. Escríbeme y coordinamos la carga de datos hoy mismo."
+                    </p>
+                    
+                    <div class="space-y-4">
+                        <a href="https://wa.me/34694307778?text=Hola%20Alejandro,%20quiero%20información%20sobre%20la%20campaña%20de%20diciembre%20de%20Sygna" class="flex items-center w-full bg-[#25D366] hover:bg-[#128C7E] text-white px-6 py-4 rounded-xl font-bold transition justify-center text-lg shadow-lg group">
+                            <i class="fab fa-whatsapp text-2xl mr-3 group-hover:scale-110 transition"></i> Hablar por WhatsApp
+                        </a>
+                        <div class="flex gap-4 flex-col sm:flex-row">
+                            <a href="tel:+34694307778" class="flex-1 flex items-center justify-center border-2 border-gray-200 hover:border-brand-secondary hover:text-brand-secondary text-gray-600 px-4 py-3 rounded-xl font-semibold transition bg-gray-50">
+                                <i class="fas fa-phone mr-2"></i> Llamar
+                            </a>
+                            <a href="mailto:alejandro.garcia@siweb.es" class="flex-1 flex items-center justify-center border-2 border-gray-200 hover:border-brand-secondary hover:text-brand-secondary text-gray-600 px-4 py-3 rounded-xl font-semibold transition bg-gray-50">
+                                <i class="fas fa-envelope mr-2"></i> Email
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="py-20 bg-brand-light">
+        <div class="max-w-3xl mx-auto px-4">
+            <h2 class="text-3xl font-bold text-center mb-12 text-brand-primary">Preguntas Frecuentes</h2>
+            <div class="space-y-4">
+                <!-- FAQ Item 1 -->
+                <div class="bg-white rounded-xl shadow-sm border border-gray-100 overflow-hidden">
+                    <button class="w-full text-left px-8 py-5 font-bold text-brand-primary flex justify-between items-center focus:outline-none hover:bg-gray-50 transition" onclick="toggleAccordion(1)">
+                        ¿Es Sygna un sustituto de mi programa (A3, Sage)?
+                        <i id="icon-1" class="fas fa-chevron-down text-brand-secondary transition-transform duration-300"></i>
+                    </button>
+                    <div id="content-1" class="hidden px-8 pb-6 text-gray-600 leading-relaxed border-t border-gray-50">
+                        No, Sygna complementa estos programas. Es una capa de servicio y valor para el cliente que alimenta tu contabilidad, pero no te obliga a cambiar tu ERP interno.
+                    </div>
+                </div>
+                <!-- FAQ Item 2 -->
+                <div class="bg-white rounded-xl shadow-sm border border-gray-100 overflow-hidden">
+                    <button class="w-full text-left px-8 py-5 font-bold text-brand-primary flex justify-between items-center focus:outline-none hover:bg-gray-50 transition" onclick="toggleAccordion(2)">
+                        ¿Qué coste tiene la licencia para la asesoría?
+                        <i id="icon-2" class="fas fa-chevron-down text-brand-secondary transition-transform duration-300"></i>
+                    </button>
+                    <div id="content-2" class="hidden px-8 pb-6 text-gray-600 leading-relaxed border-t border-gray-50">
+                        Cero. La asesoría no paga licencia por usar Sygna. Es una herramienta gratuita para el despacho.
+                    </div>
+                </div>
+                <!-- FAQ Item 3 -->
+                <div class="bg-white rounded-xl shadow-sm border border-gray-100 overflow-hidden">
+                    <button class="w-full text-left px-8 py-5 font-bold text-brand-primary flex justify-between items-center focus:outline-none hover:bg-gray-50 transition" onclick="toggleAccordion(3)">
+                        ¿Cómo funciona la Implantación Asistida?
+                        <i id="icon-3" class="fas fa-chevron-down text-brand-secondary transition-transform duration-300"></i>
+                    </button>
+                    <div id="content-3" class="hidden px-8 pb-6 text-gray-600 leading-relaxed border-t border-gray-50">
+                        Nuestro equipo (conmigo a la cabeza) te ayuda a exportar el listado de clientes, te preparamos el email con tu logo y hacemos una videollamada para importar los clientes juntos. Tú supervisas, nosotros operamos.
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-brand-primary text-blue-200 py-12">
+        <div class="max-w-7xl mx-auto px-4 text-center">
+            <div class="mb-8">
+                <!-- Logo Footer -->
+                <img class="h-10 mx-auto opacity-70 grayscale hover:grayscale-0 transition" src="./img/Logo .png" alt="Sygna Logo Footer" onerror="this.src='https://placehold.co/150x50/white/000?text=SYGNA';">
+            </div>
+            <div class="flex justify-center space-x-6 mb-8 text-2xl">
+                <a href="#" class="hover:text-white transition"><i class="fab fa-linkedin"></i></a>
+                <a href="#" class="hover:text-white transition"><i class="fab fa-instagram"></i></a>
+                <a href="#" class="hover:text-white transition"><i class="fas fa-globe"></i></a>
+            </div>
+            <p class="mb-4">Sygna © 2025. Una marca del grupo Siweb. Todos los derechos reservados.</p>
+            <p class="text-sm opacity-60">Promoción válida hasta el 31 de Diciembre de 2025. Premios sujetos a disponibilidad y bases de la promoción.</p>
+        </div>
+    </footer>
+
+    <!-- Botón flotante WhatsApp Móvil -->
+    <a href="https://wa.me/34694307778" class="md:hidden fixed bottom-6 right-6 bg-[#25D366] text-white w-14 h-14 rounded-full shadow-2xl flex items-center justify-center z-50 animate-bounce">
+        <i class="fab fa-whatsapp text-3xl"></i>
+    </a>
+
+    <!-- Scripts -->
+    <script>
+        // Toggle Menú Móvil
+        const btn = document.getElementById('mobile-menu-btn');
+        const menu = document.getElementById('mobile-menu');
+
+        btn.addEventListener('click', () => {
+            menu.classList.toggle('hidden');
+        });
+
+        // Toggle Acordeón FAQ
+        function toggleAccordion(id) {
+            const content = document.getElementById(`content-${id}`);
+            const icon = document.getElementById(`icon-${id}`);
+            
+            if (content.classList.contains('hidden')) {
+                content.classList.remove('hidden');
+                icon.style.transform = 'rotate(180deg)';
+            } else {
+                content.classList.add('hidden');
+                icon.style.transform = 'rotate(0deg)';
+            }
+        }
+    </script>
+</body>
+</html>
